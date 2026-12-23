@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: test-map-7
+
+data:
+  DB_HOST: mysql-server
+  DB_PORT: "3306"
+  APP_ENV: production
+
+---
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cmap-pod-7
+
+spec:
+  containers: 
+    - name: app
+      image: nginx:latest
+      env:
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: test-map-7
+              key: DB_HOST

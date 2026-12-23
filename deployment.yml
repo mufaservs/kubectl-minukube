@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-deploy-7
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gigabyte
+  template:
+    metadata:
+      labels:
+        app: gigabyte
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest

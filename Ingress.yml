@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: traefik-ingress
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: crimson.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: node-svc-7
+                port:
+                  number: 88
+
+          - path: /app
+            pathType: Prefix
+            backend:
+              service:
+                name: node-svc-7
+                port:
+                  number: 88     
+
